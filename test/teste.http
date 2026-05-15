@@ -1,0 +1,77 @@
+###
+
+### Listar
+GET http://localhost:3000/livros
+Accept: application/json
+
+
+
+### Buscar produto por ID
+GET http://localhost:3000/livros/1
+Accept: application/json
+
+
+###
+
+### Criar um livros
+POST http://localhost:3000/livros
+Content-Type: application/json
+
+{
+  "titulo": "Avatar",
+  "autor": "maicon jackson",
+  "Ano_publicacao": "2020",
+  "disponivel": true
+}
+
+### Atualizar produto
+PUT http://localhost:3000/produtos/2
+Content-Type: application/json
+
+{
+  
+   "nome": "mangamba",
+   "descricao": "caca"
+}
+
+###
+### Deletar produto
+DELETE http://localhost:3000/produtos/5
+
+
+
+### Buscar produto por Nome
+GET http://localhost:3000/produtos/nome/banana
+Accept: application/json
+
+
+
+### Buscar produto por Letra incial
+GET http://localhost:3000/produtos/nome/inicial/b
+Accept: application/json
+
+
+
+####
+### Buscar produto por valor
+get http://localhost:3000/produtos/valor/19.90
+Accept: application/json
+
+
+###
+### Inativar produto
+PUT http://localhost:3000/produtos/situacao/10
+
+
+###
+
+### Duplicar produto
+POST http://localhost:3000/produtos/duplicar/1
+
+###
+### Buscar por data de inserção
+GET http://localhost:3000/produtos/data/2025-02-25
+
+###
+### Pegar produto, inserir produto em outra tabela e deletar produto
+POST http://localhost:3000/produtos/transferir/1

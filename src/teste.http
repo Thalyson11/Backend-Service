@@ -1,0 +1,276 @@
+#### Listar todos os usuários
+  GET http://localhost:3000/Manutencao/
+  Accept: application/json
+
+###  Listar por tipo de usuário
+ GET http://localhost:3000/Manutencao/manutentor
+ Accept: application/json
+
+####
+
+
+### Validar credenciais
+  POST http://localhost:3000/Manutencao/login/
+ Content-Type: application/json
+
+
+{
+  "email": "pedro@email.com",
+  "senha": "123456"
+}
+
+
+####
+
+###  Listar por qualquer letra do nome
+ GET http://localhost:3000/Manutencao/nome/b
+ Accept: application/json
+
+####
+
+
+### Criar novo usuário
+  POST http://localhost:3000/Manutencao/
+  Content-Type: application/json
+  
+  {
+    "nome": "macaco",
+    "email": "qualquer3@gmail.com",
+    "senha": "123456",
+    "tipo_usuario": "gestor",
+    "telefone": "11999999999"
+  }
+
+
+
+###atualizar usuário
+PUT http://localhost:3000/Manutencao/8
+Content-Type: application/json
+
+{
+  "nome": "qualquer",
+  "email": "qualquer2@gmail.com",
+  "senha": "123456",
+  "tipo_usuario": "gestor",
+  "telefone": "11999999999"
+}
+
+
+
+
+
+  
+
+### Deletar usuário
+DELETE http://localhost:3000/Manutencao/8
+Content-Type: application/json
+
+
+
+
+
+
+
+###  Solicitações   ###
+
+###Listar todas as solicitações
+GET http://localhost:3000/Manutencao/solicitacao/teste/
+Accept: application/json
+
+
+###
+
+###Listar todas as solicitações em aberta
+GET http://localhost:3000/Manutencao/solicitacao/testee/aberta
+Accept: application/json
+
+
+###
+
+##Listar por id as solicitações 
+GET http://localhost:3000/Manutencao/solicitacao/teste/2
+Accept: application/json
+
+###
+
+#Criar nova solicitação
+POST http://localhost:3000/Manutencao/solicitacao/teste/
+Content-Type: application/json
+
+ {
+    "id_solicitante": 2,
+    "tipo_manutencao": "predial",
+    "descricao": "Teste teste",
+    "prioridade": "alta",
+    "status_solicitacao": "aberta",
+    "data_abertura": "2026-05-04",
+    "id_tecnico": "4"
+  }
+
+###
+
+
+
+### Edtar solicitação
+PUT http://localhost:3000/Manutencao/solicitacao/teste/2
+Content-Type: application/json
+
+{
+    "id_solicitante": 2,
+    "tipo_manutencao": "predial",
+    "descricao": "Teste de solicitação editadaaa",
+    "prioridade": "alta",
+    "status_solicitacao": "aberta",
+    "id_tecnico": 2
+    
+}
+
+
+### Deletar solicitação
+DELETE http://localhost:3000/Manutencao/solicitacao/teste/2
+Content-Type: application/json
+
+### Edtar solicitação
+PUT http://localhost:3000/Manutencao/solicitacao/teste/2
+Content-Type: application/json
+
+{
+    "id_solicitante": 2,
+    "tipo_manutencao": "predial",
+    "descricao": "Teste de solicitação editadaa",
+    "prioridade": "alta",
+    "status_solicitacao": "aberta"
+}
+
+
+
+### Buscar solicitações por ID do solicitante
+
+GET http://localhost:3000/Manutencao/solicitacao/usuario/4
+Accept: application/json
+
+
+### Buscar solicitações por ID do Tecnico
+GET http://localhost:3000/Manutencao/solicitacao/tecnico/4
+Accept: application/json
+
+
+
+
+####Atribuir para tecnico
+
+PUT http://localhost:3000/Manutencao/solicitacao/atribuir/tecnico/2
+Content-Type: application/json
+
+{
+    "id_tecnico": 2,
+    "status_solicitacao": "em andamento"
+}
+#####
+
+
+
+
+
+
+###Status
+#####
+GET http://localhost:3000/Manutencao/solicitacao/filtro/cancelada
+Accept: application/json
+
+
+
+
+
+
+
+### Concluir solicitação/manutencao
+PUT http://localhost:3000/Manutencao/solicitacao/concluir/2
+Content-Type: application/json
+
+{
+  "solucao": "Foi feita a troca da fonte e o sistema voltou a funcionar.",
+  "id_tecnico" : 2
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Buscar solicitação por ID
+  GET http://localhost:3000/Manutencao/solicitacao/usuario/3/1
+  Accept: application/json
+
+
+
+###
+### Atualizar Livro
+  PUT http://localhost:3000/livros/27
+  Content-Type: application/json
+
+  {
+      "titulo": "TESTE",
+      "autor": "TESTE",
+      "Ano_publicacao": "2000-03-03",
+      "disponivel": true
+  }
+
+###
+### Deletar Livros
+DELETE http://localhost:3000/livros/1
+
+
+
+### Buscar produto por Nome
+GET http://localhost:3000/livros/nome/O pequeno príncipe
+Accept: application/json
+
+
+
+
+
+
+
+
+
+
+
+### Buscar produto por Letra incial
+GET http://localhost:3000/produtos/nome/inicial/b
+Accept: application/json
+
+
+
+####
+### Buscar produto por valor
+get http://localhost:3000/produtos/valor/19.90
+Accept: application/json
+
+
+###
+### Inativar produto
+PUT http://localhost:3000/produtos/situacao/10
+
+
+###
+
+### Duplicar produto
+POST http://localhost:3000/produtos/duplicar/1
+
+###
+### Buscar por data de inserção
+GET http://localhost:3000/produtos/data/2025-02-25
+
+###
+### Pegar produto, inserir produto em outra tabela e deletar produto
+POST http://localhost:3000/produtos/transferir/1
